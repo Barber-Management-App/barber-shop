@@ -1,0 +1,13 @@
+### GET request to example server
+GET https://examples.http-client.intellij.net/get
+    ?generated-in=IntelliJ IDEA
+
+###
+POST http://192.168.8.101:8880/api/v1/authentication/logIn
+Accept: application/json
+Content-Type: application/json
+
+{
+    "email": "admin@barbershop.com",
+    "password": "ShouldChange123"
+}

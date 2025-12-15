@@ -1,0 +1,277 @@
+// Include theming for Angular Material with `mat.theme()`.
+// This Sass mixin will define CSS variables that are used for styling Angular Material
+// components according to the Material 3 design spec.
+// Learn more about theming and how to use it for your application's
+// custom components at https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+
+html {
+    @include mat.theme((
+        color: (
+            primary: mat.$cyan-palette,
+            tertiary: mat.$orange-palette,
+        ),
+        typography: Roboto,
+        density: 0,
+    ));
+}
+
+body {
+    // Default the application to a light color theme. This can be changed to
+    // `dark` to enable the dark color theme, or to `light dark` to defer to the
+    // user's system settings.
+    color-scheme: light;
+
+    // Set a default background, font and text colors for the application using
+    // Angular Material's system-level CSS variables. Learn more about these
+    // variables at https://material.angular.dev/guide/system-variables
+    background-color: var(--mat-sys-surface);
+    color: var(--mat-sys-on-surface);
+    font: var(--mat-sys-body-medium);
+
+    // Reset the user agent margin.
+    margin: 0;
+}
+
+// Ionic Variables and Theming. For more info, please see:
+// http://ionicframework.com/docs/theming/
+
+/** Ionic CSS Variables **/
+:root {
+    --app-background-color-transparent-light: #fcfcfcaa;
+    --app-background-color-transparent: #fcfcfcbb;
+    --app-background-color-transparent-bold: #fcfcfccc;
+    --app-background-color-transparent-bolder: #fcfcfcdd;
+    --app-background-color-transparent-bolder-max: #fcfcfcee;
+
+    /** primary **/
+    --app-color-primary: #e67700e6;
+    --app-color-primary-rgb: 56, 128, 255;
+    --app-color-primary-contrast: #ffffff;
+    --app-color-primary-contrast-rgb: 255, 255, 255;
+    --app-color-primary-shade: #3171e0;
+    --app-color-primary-tint: #4c8dff;
+
+    /** secondary **/
+    --app-color-secondary: #3dc2ff;
+    --app-color-secondary-rgb: 61, 194, 255;
+    --app-color-secondary-contrast: #ffffff;
+    --app-color-secondary-contrast-rgb: 255, 255, 255;
+    --app-color-secondary-shade: #36abe0;
+    --app-color-secondary-tint: #50c8ff;
+
+    /** tertiary **/
+    --app-color-tertiary: #5260ff;
+    --app-color-tertiary-rgb: 82, 96, 255;
+    --app-color-tertiary-contrast: #ffffff;
+    --app-color-tertiary-contrast-rgb: 255, 255, 255;
+    --app-color-tertiary-shade: #4854e0;
+    --app-color-tertiary-tint: #6370ff;
+
+    /** success **/
+    --app-color-success: #2dd36f;
+    --app-color-success-rgb: 45, 211, 111;
+    --app-color-success-contrast: #ffffff;
+    --app-color-success-contrast-rgb: 255, 255, 255;
+    --app-color-success-shade: #28ba62;
+    --app-color-success-tint: #42d77d;
+
+    /** warning **/
+    --app-color-warning: #ffc409;
+    --app-color-warning-rgb: 255, 196, 9;
+    --app-color-warning-contrast: #000000;
+    --app-color-warning-contrast-rgb: 0, 0, 0;
+    --app-color-warning-shade: #e0ac08;
+    --app-color-warning-tint: #ffca22;
+
+    /** danger **/
+    --app-color-danger: #eb445a;
+    --app-color-danger-rgb: 235, 68, 90;
+    --app-color-danger-contrast: #ffffff;
+    --app-color-danger-contrast-rgb: 255, 255, 255;
+    --app-color-danger-shade: #cf3c4f;
+    --app-color-danger-tint: #ed576b;
+
+    /** dark **/
+    --app-color-dark: #222428;
+    --app-color-dark-rgb: 34, 36, 40;
+    --app-color-dark-contrast: #ffffff;
+    --app-color-dark-contrast-rgb: 255, 255, 255;
+    --app-color-dark-shade: #1e2023;
+    --app-color-dark-tint: #383a3e;
+
+    /** medium **/
+    --app-color-medium: #92949c;
+    --app-color-medium-rgb: 146, 148, 156;
+    --app-color-medium-contrast: #ffffff;
+    --app-color-medium-contrast-rgb: 255, 255, 255;
+    --app-color-medium-shade: #808289;
+    --app-color-medium-tint: #9d9fa6;
+
+    /** light **/
+    --app-color-light: #f4f5f8;
+    --app-color-light-rgb: 244, 245, 248;
+    --app-color-light-contrast: #000000;
+    --app-color-light-contrast-rgb: 0, 0, 0;
+    --app-color-light-shade: #d7d8da;
+    --app-color-light-tint: #f5f6f9;
+}
+
+@media (prefers-color-scheme: dark) {
+    /*
+    * Dark Colors
+    * -------------------------------------------
+    */
+
+    body {
+        --app-color-primary: #e67700e6;
+        --app-color-primary-rgb: 66, 140, 255;
+        --app-color-primary-contrast: #ffffff;
+        --app-color-primary-contrast-rgb: 255, 255, 255;
+        --app-color-primary-shade: #3a7be0;
+        --app-color-primary-tint: #5598ff;
+
+        --app-color-secondary: #50c8ff;
+        --app-color-secondary-rgb: 80, 200, 255;
+        --app-color-secondary-contrast: #ffffff;
+        --app-color-secondary-contrast-rgb: 255, 255, 255;
+        --app-color-secondary-shade: #46b0e0;
+        --app-color-secondary-tint: #62ceff;
+
+        --app-color-tertiary: #6a64ff;
+        --app-color-tertiary-rgb: 106, 100, 255;
+        --app-color-tertiary-contrast: #ffffff;
+        --app-color-tertiary-contrast-rgb: 255, 255, 255;
+        --app-color-tertiary-shade: #5d58e0;
+        --app-color-tertiary-tint: #7974ff;
+
+        --app-color-success: #2fdf75;
+        --app-color-success-rgb: 47, 223, 117;
+        --app-color-success-contrast: #000000;
+        --app-color-success-contrast-rgb: 0, 0, 0;
+        --app-color-success-shade: #29c467;
+        --app-color-success-tint: #44e283;
+
+        --app-color-warning: #ffd534;
+        --app-color-warning-rgb: 255, 213, 52;
+        --app-color-warning-contrast: #000000;
+        --app-color-warning-contrast-rgb: 0, 0, 0;
+        --app-color-warning-shade: #e0bb2e;
+        --app-color-warning-tint: #ffd948;
+
+        --app-color-danger: #ff4961;
+        --app-color-danger-rgb: 255, 73, 97;
+        --app-color-danger-contrast: #ffffff;
+        --app-color-danger-contrast-rgb: 255, 255, 255;
+        --app-color-danger-shade: #e04055;
+        --app-color-danger-tint: #ff5b71;
+
+        --app-color-dark: #f4f5f8;
+        --app-color-dark-rgb: 244, 245, 248;
+        --app-color-dark-contrast: #000000;
+        --app-color-dark-contrast-rgb: 0, 0, 0;
+        --app-color-dark-shade: #d7d8da;
+        --app-color-dark-tint: #f5f6f9;
+
+        --app-color-medium: #989aa2;
+        --app-color-medium-rgb: 152, 154, 162;
+        --app-color-medium-contrast: #000000;
+        --app-color-medium-contrast-rgb: 0, 0, 0;
+        --app-color-medium-shade: #86888f;
+        --app-color-medium-tint: #a2a4ab;
+
+        --app-color-light: #222428;
+        --app-color-light-rgb: 34, 36, 40;
+        --app-color-light-contrast: #ffffff;
+        --app-color-light-contrast-rgb: 255, 255, 255;
+        --app-color-light-shade: #1e2023;
+        --app-color-light-tint: #383a3e;
+    }
+
+    /*
+    * iOS Dark Theme
+    * -------------------------------------------
+    */
+
+    .ios body {
+        --app-background-color: #000000;
+        --app-background-color-rgb: 0, 0, 0;
+
+        --app-text-color: #ffffff;
+        --app-text-color-rgb: 255, 255, 255;
+
+        --app-color-step-50: #0d0d0d;
+        --app-color-step-100: #1a1a1a;
+        --app-color-step-150: #262626;
+        --app-color-step-200: #333333;
+        --app-color-step-250: #404040;
+        --app-color-step-300: #4d4d4d;
+        --app-color-step-350: #595959;
+        --app-color-step-400: #666666;
+        --app-color-step-450: #737373;
+        --app-color-step-500: #808080;
+        --app-color-step-550: #8c8c8c;
+        --app-color-step-600: #999999;
+        --app-color-step-650: #a6a6a6;
+        --app-color-step-700: #b3b3b3;
+        --app-color-step-750: #bfbfbf;
+        --app-color-step-800: #cccccc;
+        --app-color-step-850: #d9d9d9;
+        --app-color-step-900: #e6e6e6;
+        --app-color-step-950: #f2f2f2;
+
+        --app-item-background: #000000;
+
+        --app-card-background: #1c1c1d;
+    }
+
+    .ios ion-modal {
+        --app-background-color: var(--app-color-step-100);
+        --app-toolbar-background: var(--app-color-step-150);
+        --app-toolbar-border-color: var(--app-color-step-250);
+    }
+
+
+    /*
+    * Material Design Dark Theme
+    * -------------------------------------------
+    */
+
+    .md body {
+        --app-background-color: #121212;
+        --app-background-color-rgb: 18, 18, 18;
+
+        --app-text-color: #ffffff;
+        --app-text-color-rgb: 255, 255, 255;
+
+        --app-border-color: #222222;
+
+        --app-color-step-50: #1e1e1e;
+        --app-color-step-100: #2a2a2a;
+        --app-color-step-150: #363636;
+        --app-color-step-200: #414141;
+        --app-color-step-250: #4d4d4d;
+        --app-color-step-300: #595959;
+        --app-color-step-350: #656565;
+        --app-color-step-400: #717171;
+        --app-color-step-450: #7d7d7d;
+        --app-color-step-500: #898989;
+        --app-color-step-550: #949494;
+        --app-color-step-600: #a0a0a0;
+        --app-color-step-650: #acacac;
+        --app-color-step-700: #b8b8b8;
+        --app-color-step-750: #c4c4c4;
+        --app-color-step-800: #d0d0d0;
+        --app-color-step-850: #dbdbdb;
+        --app-color-step-900: #e7e7e7;
+        --app-color-step-950: #f3f3f3;
+
+        --app-item-background: #1e1e1e;
+
+        --app-toolbar-background: #1f1f1f;
+
+        --app-tab-bar-background: #1f1f1f;
+
+        --app-card-background: #1e1e1e;
+    }
+}

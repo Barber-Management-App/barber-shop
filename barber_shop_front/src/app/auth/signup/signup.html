@@ -1,0 +1,164 @@
+<div class="container-fluid w-100 h-100 p-0 m-0 d-flex justify-content-center align-items-center" style="background: rgba(0,0,0,0)">
+    <div class="d-flex justify-content-center align-items-center rounded-5" style="width: 80%; height: 80%;">
+        <div class="m-0 m-lg-1 w-75" style="width: 90%;">
+            <form (submit)="submit()" [formGroup]="registerForm" id="signin-form">
+                <div class="text-center mb-3 mb-sm-3 mb-lg-3">
+                    <img [height]="75.918367347" [width]="200" alt="logo" class="img-fluid mx-auto"
+                         fetchpriority="high" ngSrc="/assets/images/present_02_sm.png" priority>
+                    <h4 class="fs-5 mt-2 mt-lg-2 mt-sm-2">BarberShop | Authentication</h4>
+                    <h6>Create a new account</h6>
+                </div>
+                <div class="row mb-2 mb-sm-2 mb-lg-2 gap-2 px-2">
+                    <div class="col p-0">
+                        <div class="">
+                            <label class="" for="firstName">First Name <span hidden="hidden"
+                                                                             style="color: red;">*</span></label>
+                            <input class="form-control mt-1 mb-0" formControlName="firstName" id="firstName" placeholder="ex: Audrey"
+                                   style="height: 3rem" type="text">
+                        </div>
+                        @if (registerForm.get('firstName')?.touched && registerForm.get('firstName')?.invalid) {
+                            <p class="text-danger my-0 py-0" role="alert">
+                                @if (registerForm.get('firstName')?.errors?.['required']) {
+                                    First Name is required
+                                }
+                            </p>
+                        }
+                    </div>
+                    <div class="col p-0">
+                        <div class="">
+                            <label class="" for="lastName">Last Name <span style="color: red;">*</span></label>
+                            <input class="form-control mt-1 mb-0" formControlName="lastName" id="lastName" placeholder="ex: Betine"
+                                   required style="height: 3rem" type="text">
+                        </div>
+                        @if (registerForm.get('lastName')?.touched && registerForm.get('lastName')?.invalid) {
+                            <p class="text-danger my-0 py-0" role="alert">
+                                @if (registerForm.get('lastName')?.errors?.['required']) {
+                                    Last Name is required
+                                }
+                                @if (registerForm.get('lastName')?.errors?.['forbiddenName']) {
+                                    This Last Name is not allowed here
+                                }
+                            </p>
+                        }
+                    </div>
+                </div>
+
+                <div class="row mb-2 mb-sm-2 mb-lg-2 gap-2 px-2">
+                    <div class="col p-0">
+                        <div class="">
+                            <label class="" for="tel">Phone <span style="color: red;">*</span></label>
+                            <input class="form-control mt-1 mb-0" formControlName="phone" id="tel" placeholder="ex: 69******0"
+                                   required
+                                   style="height: 3rem" type="tel">
+                        </div>
+                        @if (registerForm.get('phone')?.touched && registerForm.get('phone')?.invalid) {
+                            <p class="text-danger my-0 py-0" role="alert">
+                                @if (registerForm.get('phone')?.errors?.['required']) {
+                                    Phone number is required
+                                }
+                                @if (registerForm.get('phone')?.errors?.['pattern']) {
+                                    Please enter a valid phone number
+                                }
+                            </p>
+                        }
+                    </div>
+
+                    <div class="col p-0">
+                        <div class="">
+                            <label class="" for="tel">Gender <span style="color: red;">*</span></label>
+                            <select class="form-select mt-1 mb-0" formControlName="gender" id="gender" name="gender"
+                                    required style="height: 3rem">
+                                <option value="">Select a gender</option>
+                                <option value="MALE">Male</option>
+                                <option value="FEMALE">Female</option>
+                            </select>
+                        </div>
+                        @if (registerForm.get('gender')?.touched && registerForm.get('gender')?.invalid) {
+                            <p class="text-danger my-0 py-0" role="alert">
+                                @if (registerForm.get('gender')?.errors?.['required']) {
+                                    Gender is required
+                                }
+                            </p>
+                        }
+                    </div>
+                </div>
+
+                <div class="row mb-2 mb-sm-2 mb-lg-2">
+                    <div class="">
+                        <label class="" for="email">Email <span style="color: red;">*</span></label>
+                        <input class="form-control mt-1 mb-0" formControlName="email" id="email"
+                               placeholder="ex: email@example.com"
+                               required
+                               style="height: 3rem" type="email">
+                    </div>
+                    @if (registerForm.get('email')?.touched && registerForm.get('email')?.invalid) {
+                        <p class="text-danger my-0 py-0" role="alert">
+                            @if (registerForm.get('email')?.errors?.['required']) {
+                                Email is required
+                            }
+                            @if (registerForm.get('email')?.errors?.['email']) {
+                                Please enter a valid email address
+                            } @else if (registerForm.get('email')?.errors?.['pattern']) {
+                                Please enter a valid email address (contain the dot ".")
+                            }
+                        </p>
+                    }
+                </div>
+
+                <div class="row mb-2 mb-sm-2 mb-lg-2">
+                    <div class="">
+                        <label class="" for="password">Password <span style="color: red;">*</span></label>
+                        <input class="form-control mt-1 mb-0" formControlName="password" id="password" placeholder="*****" required
+                               style="height: 3rem" type="password">
+                    </div>
+                    @if (registerForm.get('password')?.touched && registerForm.get('password')?.invalid) {
+                        <p class="text-danger my-0 py-0" role="alert">
+                            @if (registerForm.get('password')?.errors?.['required']) {
+                                Password is required
+                            }
+                            @if (registerForm.get('password')?.errors?.['minlength']) {
+                                Password minimum length is 8 characters
+                            }
+                            @if (registerForm.get('password')?.errors?.['maxlength']) {
+                                Password maximum length is 20 characters
+                            }
+                            @if (registerForm.get('password')?.errors?.['forbiddenName']) {
+                                This password is not allowed here
+                            }
+                            @if (registerForm.get('password')?.errors?.['pattern']) {
+                                Password contains at least one uppercase letter, one lowercase letter, one number and one special character
+                            }
+                        </p>
+                    }
+                </div>
+                <div class="row mb-2 mb-sm-2 mb-lg-2">
+                    <div class="">
+                        <label class="" for="confirmedPassword">Confirm Password <span
+                            style="color: red;">*</span></label>
+                        <input class="form-control mt-1 mb-0" formControlName="confirmedPassword" id="confirmedPassword" placeholder="*****"
+                               required
+                               style="height: 3rem" type="password">
+                    </div>
+                    @if (registerForm.get('confirmedPassword')?.touched && registerForm.get('confirmedPassword')?.invalid) {
+                        <p class="text-danger my-0 py-0" role="alert">
+                            @if (registerForm.get('confirmedPassword')?.errors?.['required']) {
+                                Password Required
+                            }
+                            @if (registerForm.get('confirmedPassword')?.errors?.['passwordMismatch']) {
+                                Password Mismatch
+                            }
+                        </p>
+                    }
+                </div>
+
+                <button [disabled]="registerForm.invalid" class="btn btn-primary my-2 my-lg-3 my-sm-2 fs-5" style="height: 3rem"
+                        type="submit">Create account
+                </button>
+
+                <p class="text-center fw-medium fs-5 mt-5 mb-0">Already have an account ? </p>
+                <button (click)="signIn()" class="btn btn-outline-primary my-2 my-lg-3 my-sm-2 fs-5 border-1">Log in
+                </button>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,17 @@
+mat-checkbox {
+    color: #009cff;
+    //--disabled-selected-checkmark-color: var(--app-primary-color)
+}
+
+input[type="checkbox"] {
+    accent-color: #198754;
+    width: 20px;
+    height: 20px;
+}
+
+td {
+    span {
+        padding-top: 1.0rem;
+        //background-color: #dc3545;
+    }
+}

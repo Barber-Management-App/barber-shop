@@ -1,0 +1,109 @@
+.form-container {
+    background-color: #fff;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+    min-width: 650px;
+    max-width: 900px;
+    margin: auto;
+    font-family: 'Segoe UI', sans-serif;
+
+    h4 {
+        color: #f57c00;
+        margin-bottom: 1.5rem;
+    }
+
+    .form-row {
+        margin-bottom: 0;//1rem;
+
+        label {
+            display: block;
+            font-weight: 550;
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+        /*
+                input,
+                select,
+                label.input-group-text {
+                    border: 3px solid #000;
+                }
+        */
+        input.ng-valid,
+        select.ng-valid {
+            border-color: var(--app-primary-color);
+        }
+
+        input.ng-invalid.ng-touched,
+        select.ng-invalid.ng-touched {
+            border-color: var(--app-danger-color);//#fa0808;
+        }
+
+        /*input,
+        select {
+            width: 100%;
+            padding: 0.6rem;
+            //border: 1px solid #ccc;
+            border-radius: 8px;
+        }*/
+    }
+
+    .choice {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+
+        label {
+
+        }
+
+        img {
+            height: 24px;
+        }
+
+        input {
+            margin: 0.3rem 0;
+            width: 18px;
+            height: 18px;
+            //border-radius: 45%;
+        }
+
+        input:checked, input.ng.touched {
+            background-color: var(--app-color-primary);
+            border: 1px solid var(--app-color-primary);
+            width: 24px;
+            height: 24px;
+            transition: height ease-in-out 0.3s;
+        }
+    }
+
+    .submit-row {
+        text-align: center;
+        margin-top: 1rem;
+
+        button {
+            margin: 0.75rem 0.75rem 0 0.75rem;
+            padding: 0.8rem 2rem;
+            //background-color: #f57c00;
+            //color: #fff;
+            //border: none;
+            //border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+
+            &:disabled {
+                //background-color: #ccc;
+            }
+        }
+    }
+}
+
+input[type="radio"] {
+    height: 42px;
+    width: 42px;
+}
+
+.form-check-input {
+    height: 42px;
+    width: 42px;
+}

@@ -1,0 +1,67 @@
+<!--<div class="container-fluid d-flex justify-content-center" style="width: 100vw; height: 100vh;">-->
+<!--</div>-->
+
+<div class="form-container">
+    <h4>Add a new stylist</h4>
+    <form (ngSubmit)="onSubmit()" [formGroup]="form">
+        <div class="d-flex flex-row gap-3">
+            <div class="form-row" style="width: 50%;">
+                <mat-form-field appearance="outline" class="w-100" style="width: 100%; margin-top: 10px;">
+                    <mat-label>First Name</mat-label>
+                    <input formControlName="firstName" placeholder="ex: Audrey" type="text" matNativeControl/>
+                </mat-form-field>
+            </div>
+
+            <div class="form-row" style="width: 50%;">
+                <mat-form-field appearance="outline" class="w-100" style="width: 100%; margin-top: 10px;">
+                    <mat-label>Last Name</mat-label>
+                    <input formControlName="lastName" placeholder="ex: Betine" type="text" matNativeControl/>
+                </mat-form-field>
+            </div>
+        </div>
+
+        <div class="d-flex flex-row gap-3">
+            <div class="form-row" style="width: 50%;">
+                <mat-form-field appearance="outline" class="w-100" style="width: 100%; margin-top: 10px;">
+                    <mat-label>Phone</mat-label>
+                    <input class="" formControlName="phoneNumber" placeholder="ex: 69******9" type="text" matNativeControl/>
+                </mat-form-field>
+            </div>
+            <div class="form-row" style="width: 50%;">
+                <mat-form-field appearance="outline" class="w-100" style="width: 100%; margin-top: 10px;">
+                    <mat-label>Specialities</mat-label>
+                    <mat-select formControlName="specialities" multiple>
+                        <!--                        <mat-option value="">&#45;&#45;Select Class&#45;&#45;</mat-option>-->
+                        @for (c of offers; track $index) {
+                            <mat-option [value]="c.name">{{ c.name }}</mat-option>
+                        }
+                    </mat-select>
+                </mat-form-field>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <mat-form-field appearance="outline" class="w-100" style="width: 100%; margin-top: 10px;">
+                <mat-label>Email</mat-label>
+                <input class="" formControlName="email" placeholder="ex: gracebetine@gmail.com" type="email" matNativeControl/>
+            </mat-form-field>
+        </div>
+
+        <div class="form-row">
+            <mat-form-field appearance="outline" class="w-100" style="width: 100%; margin-top: 10px;">
+                <mat-label>Password</mat-label>
+                <input class="" formControlName="password" placeholder="********" type="password" matNativeControl/>
+            </mat-form-field>
+        </div>
+
+        <div class="submit-row"> <!-- gap-3 gap-sm-2 gap-lg-4-->
+            <button [disabled]="form.invalid" class="btn btn-outline-primary my-0 ms-0 me-1" style="width: 49%;"
+                    type="submit">Enregistrer
+            </button>
+            <button (click)="closeModal()" class="btn btn-secondary my-0 ms-1 me-0" style="width: 49%;" type="button">
+                Annuler
+            </button>
+        </div>
+
+    </form>
+</div>

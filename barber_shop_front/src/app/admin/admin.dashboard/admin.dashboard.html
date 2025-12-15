@@ -1,0 +1,82 @@
+<div class="container-fluid d-flex justify-content-center pt-3 pt-sm-3 pt-lg-3"
+     style="width: auto; height: 100%; background: var(--app-background-color-transparent-bolder);)">
+    <div class="d-flex flex-column mx-auto p-0 gap-5 gap-sm-4 gap-lg-4" style="height: auto; width: 100%;">
+        <div class="card mx-2 px-5 px-sm-5 px-lg-5 py-4">
+            <div class="card-header-2">
+                <h5 class="card-title d-flex flex-row gap-3 gap-sm-2 gap-lg-4 justify-content-start align-items-center h-auto px-4 py-3 m-0">
+                    <i class="bi bi-person-fill-up bg-success-subtle d-flex justify-content-center align-items-center"
+                       style="font-size: xx-large; height: 75px; width: 75px; border-radius: 50%"></i>
+                    <span class="fs-3" (click)="getHeaders()">Customers</span>
+                </h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">
+                    <span class="text-success" style="font-size: xx-large">{{ 200000 | number }} </span>
+                </p>
+            </div>
+            <div class="card-footer-2">
+                <p class=" fs-5"><span class="text-success">+3</span> new this year</p>
+            </div>
+        </div>
+
+        <div class="d-flex flex-row justify-content-between align-items-center mx-auto p-0 mx-auto py-0 px-2"
+             style="height: auto; width: 100%;">
+            @for (option of options; track $index) {
+                <div class="card h-100" style="width: calc(100%/3 - 3*0.5rem);"> <!-- mx-2 px-5 px-sm-5 px-lg-5 py-4 -->
+                    <div class="card-header-2">
+                        <h5 class="card-title d-flex flex-row gap-3 gap-sm-2 gap-lg-4 justify-content-start align-items-center h-auto px-4 py-3 m-0">
+                            <mat-icon class="bg-success-subtle d-flex justify-content-center align-items-center"
+                                      style="font-size: xx-large; height: 75px; width: 75px; border-radius: 50%">{{ option.icon }}
+                            </mat-icon>
+                            <span class="fs-3">{{ option.title }}</span>
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text ps-2">
+                            <span class="text-success" style="font-size: xx-large">{{ option.numberVal | number }} </span>
+                        </p>
+                    </div>
+                    <div class="card-footer-2 d-flex justify-content-center">
+                        <p class=""><span class="text-success">+{{ option.nbDesc }}</span> {{ option.desc }}</p>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="d-flex flex-column align-items-center px-2"
+             style="height: auto; width: 100%;">
+            <div class="card m-0 px-4 px-sm-4 px-lg-3 pt-0 pb-2 w-100">
+                <div class="card-header-2">
+                    <h5 class="card-title d-flex flex-row gap-2 justify-content-start align-items-center px-4 py-4 m-0">
+                        <span>Last Activity</span>
+                    </h5>
+                </div>
+                <div class="card-body py-0">
+                    <table class="table table-striped p-0 m-0">
+                        <thead class="table-dark">
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Event</th>
+                            <th scope="col">Date</th>
+                            <th scope="col">Status</th>
+                        </tr>
+                        </thead>
+                        <tbody class="overflow-y-scroll">
+                            @for (event of events.slice(0, 10); track $index) {
+                                <tr>
+                                    <th scope="row">{{ $index + 1 }}</th>
+                                    <td>{{ event.title }}</td>
+                                    <td>{{ event.date.toTimeString() }}</td>
+                                    <td>{{ event.status }}</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-footer-2">
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

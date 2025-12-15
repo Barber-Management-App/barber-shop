@@ -1,0 +1,60 @@
+<div class="container-fluid p-0" style="width: 100%; height: 100dvh;"> <!--background: rgba(135,129,129,0.6);-->
+
+    <div class="row w-100 gap-0 m-0 p-0" style="height: 100%;">
+        @if (!route('/auth/signin')) {
+            <div class="col-1 col-sm-1 col-lg-1 p-0 pt-4 bg-dark d-flex align-items-start" id="sidebar">
+                <div class="row w-100 p-0" hidden="until-found">
+                    <div class="col px-5 px-lg-5 px-sm-5 my-4 my-lg-4 my-sm-4">
+                        <button type="button"
+                                class="custom-tooltip btn btn-lg btn-outline-danger border-0 rounded-5 p-0 fs-1"
+                                style="width: 50px; height: 50px" (click)="back()" title="Back to home">
+                            <!--appAwesomeTooltip="Retour" -->
+                            <i class="bi bi-arrow-left-circle"></i>
+                        </button>
+                        <!-- <i class="bi-arrow-left-circle btn btn-outline-danger border-1 " style="width: 100px; height: 100px;"></i> -->
+                    </div>
+                </div>
+
+                <nav class="w-100">
+                    @for (option of options; track $index) {
+                        <div
+                            class="nav-item"
+                            [class.active]="currentTitle === option.label"
+                            (click)="selectOption(option)"
+                        >
+                            <mat-icon>{{ option.icon }}</mat-icon>
+                            <span>{{ option.label }}</span>
+                        </div>
+                    }
+                </nav>
+            </div>
+        }
+        <div class="col col-sm col-lg p-0 m-0"
+             style="background: var(--app-background-color-transparent-light); min-width: 250px; height: 100dvh;">
+            <!--style="width: calc(100% - 16.66666667%);)"-->
+            @if (!route('/auth/signin')) {
+                <div class="row w-100 d-flex align-items-end m-0"
+                     style="height: auto; min-height: 75px; background: var(--app-background-color-transparent-bolder)">
+                    <p class="fs-1 fw-medium px-0 ms-5 my-0 w-50" style="">{{ currentTitle }}</p>
+                    <p class="fs-5 fw-light px-0 ms-5 my-0 w-50" style="">{{ currentSubtitleTitle }}</p>
+                </div>
+            }
+            <div [style]="route('/auth/signin') ? 'height: 100%':'height: calc(100% - 90px);'" class="row w-100 m-0">
+                <div class="p-0 overflow-y-auto">
+                    <!-- class="d-flex align-items-center w-100"-->
+                    <router-outlet/>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+<!--
+<div class="container-fluid p-0 m-0 bg-danger" style="width: 100%; height: 100%; background: #0000"> &lt;!&ndash;background: rgba(135,129,129,0.6);&ndash;&gt;
+    <div class="row w-100 m-0 p-0" style="height: 10%;">
+        <app-header-bar class="p-0"></app-header-bar>
+    </div>
+    <div class="row w-100 m-0 p-0" style="height: 90%;">
+    </div>
+</div>
+-->

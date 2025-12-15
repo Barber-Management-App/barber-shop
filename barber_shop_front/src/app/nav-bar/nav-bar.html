@@ -1,0 +1,56 @@
+<div class="container-fluid text-body px-5"
+     style="border: none; background: url('/assets/images/bg_nav.png') no-repeat; background-size: cover">
+    <nav class="navbar nav-underline navbar-expand-lg sticky-top mx-5" style="font-size: x-large;">
+        <div class="container-fluid">
+            <a [routerLink]="['/home']" class="navbar-brand">
+                <img alt="Logo" class="my-auto d-inline-block align-text-center" src="/assets/logo_site.png"
+                     width="150">
+            </a>
+
+            <button aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"
+                    class="navbar-toggler" data-bs-target="#navbarSupportedContent" data-bs-toggle="collapse"
+                    type="button">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item mx-2">
+                        <a [routerLinkActiveOptions]="{ exact: true}" [routerLink]="['/home']"
+                           ariaCurrentWhenActive="page" class="nav-link" routerLinkActive="active">Accueil</a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a [routerLinkActiveOptions]="{ exact: true}" [routerLink]="['/plans']"
+                           ariaCurrentWhenActive="page" class="nav-link" routerLinkActive="active">Nos
+                            Plans</a>
+                    </li>
+                    <li class="nav-item dropdown mx-2">
+                        <a aria-expanded="false" ariaCurrentWhenActive="page" class="nav-link dropdown-toggle"
+                           data-bs-toggle="dropdown" href="#" role="button">
+                            À propos
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a [routerLink]="['/about/services']" ariaCurrentWhenActive="page" class="dropdown-item"
+                                   routerLinkActive="active">Nos services</a></li>
+                            <li><a [routerLink]="['/about/destinations']" ariaCurrentWhenActive="page"
+                                   class="dropdown-item" routerLinkActive="active">Nos destinations</a></li>
+                            <li><a [routerLink]="['/about/team']" ariaCurrentWhenActive="page" class="dropdown-item"
+                                   routerLinkActive="active">Notre Equipe</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a [routerLink]="['/about/contacts']" ariaCurrentWhenActive="page" class="dropdown-item"
+                                   routerLinkActive="active">Contacts</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <form class="d-flex" role="search">
+                    <div class="input-group">
+                        <span class="input-group-text" id="basic-addon1"><i class="bi bi-search"></i></span>
+                        <input aria-label="Search" class="form-control me-2" placeholder="Search" type="search">
+                    </div>
+                    <button class="btn btn-outline-success" type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+</div>

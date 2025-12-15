@@ -1,0 +1,55 @@
+<div class="form-container">
+    <h4>Add a new offer</h4>
+    <form (ngSubmit)="onSubmit()" [formGroup]="form">
+
+        <div class="form-row">
+            <mat-form-field appearance="outline" class="w-100" style="width: 100%; margin-top: 10px;">
+                <mat-label>Name</mat-label>
+                <input class="" formControlName="name" placeholder="ex: BRUSHING" type="email" matNativeControl/>
+            </mat-form-field>
+        </div>
+
+        <div class="d-flex flex-row gap-3">
+            <div class="form-row" style="width: 50%;">
+                <mat-form-field appearance="outline" class="w-100" style="width: 100%; margin-top: 10px;">
+                    <mat-label>Average Duration</mat-label>
+                    <input class="" formControlName="duration" placeholder="In minutes" type="number" matNativeControl/>
+                </mat-form-field>
+            </div>
+
+            <div class="form-row" style="width: 50%;">
+                <mat-form-field appearance="outline" class="w-100" style="width: 100%; margin-top: 10px;">
+                    <mat-label>Category</mat-label>
+                    <mat-select formControlName="categoryName">
+                        <mat-option value="">Select a category</mat-option>
+                        @for (c of categories; track $index) {
+                            <mat-option [value]="c.name">{{ c.name }}</mat-option>
+                        }
+                    </mat-select>
+                </mat-form-field>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <mat-form-field appearance="outline" class="w-100" style="width: 100%; margin-top: 10px;">
+                <mat-label>Description</mat-label>
+                <textarea class="" formControlName="description" placeholder="ex: A simple offer's description"
+                          type="email"
+
+                          cdkTextareaAutosize
+                          cdkAutosizeMinRows="5"
+                          cdkAutosizeMaxRows="10" matNativeControl></textarea>
+            </mat-form-field>
+        </div>
+
+        <div class="submit-row"> <!-- gap-3 gap-sm-2 gap-lg-4-->
+            <button [disabled]="form.invalid" class="btn btn-outline-primary my-0 ms-0 me-1" style="width: 49%;"
+                    type="submit">Enregistrer
+            </button>
+            <button (click)="closeModal()" class="btn btn-secondary my-0 ms-1 me-0" style="width: 49%;" type="button">
+                Annuler
+            </button>
+        </div>
+
+    </form>
+</div>

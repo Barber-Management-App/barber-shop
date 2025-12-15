@@ -1,0 +1,59 @@
+<div class="container-fluid w-100 h-100 p-0 m-0 d-flex justify-content-center align-items-center">
+    <div class="d-flex justify-content-center align-items-center rounded-5" style="width: 80%; height: 80%;">
+        <div class="m-0 m-lg-1 w-75" style="width: 90%;">
+            <form (submit)="submit()" [formGroup]="signinForm" class="p-lg-1 p-1" id="login-form">
+                <div class="text-center mb-3 mb-sm-3 mb-lg-3">
+                    <img [height]="75.918367347" [width]="200" alt="logo" class="img-fluid mx-auto"
+                         fetchpriority="high" ngSrc="/assets/images/present_02_sm.png" priority>
+                    <h4 class="fs-5 mt-2 mt-lg-2 mt-sm-2">BarberShop | Registration</h4>
+                    <h6>Log into your account</h6>
+                </div>
+                <div class="row mb-2 mb-sm-2 mb-lg-2">
+                    <div class="mt-1">
+                        <label class="fs-5" for="email">Email : </label>
+                        <input class="form-control mt-1 mb-0" formControlName="email" id="email" name="email" placeholder="name@example.com"
+                               required
+                               style="height: 3rem" type="email">
+                    </div>
+                    @if (signinForm.get('email')?.touched && signinForm.get('email')?.invalid) {
+                        <p class="text-danger my-0 py-0" role="alert">
+                            @if (signinForm.get('email')?.errors?.['required']) {
+                                Email is required
+                            }
+                            @if (signinForm.get('email')?.errors?.['email']) {
+                                Please enter a valid email address
+                            } @else if (signinForm.get('email')?.errors?.['pattern']) {
+                                Please enter a valid email address (eg: {{ 'example@gmail.com' }})
+                            }
+                        </p>
+                    }
+                </div>
+
+                <div class="row mb-2 mb-sm-2 mb-lg-2">
+                    <div class="mt-1">
+                        <label class="fs-5" for="password">Password :</label>
+                        <input class="form-control mt-1 mb-0" formControlName="password" id="password" placeholder="Password"
+                               required
+                               style="height: 3rem" type="password">
+                    </div>
+                    @if (signinForm.get('password')?.touched && signinForm.get('password')?.invalid) {
+                        <p class="text-danger my-0 py-0" role="alert">
+                            @if (signinForm.get('password')?.errors?.['required']) {
+                                Password is required
+                            }
+                        </p>
+                    }
+                </div>
+
+                <button [disabled]="signinForm.invalid" class="btn btn-primary my-2 my-lg-3 my-sm-2 fs-5" style="height: 3rem"
+                        type="submit">Log in
+                </button>
+
+                <p class="text-center fw-medium fs-5 mt-5 mb-0">Don't have an account ? </p>
+                <button (click)="signup()" class="btn btn-outline-primary my-2 my-lg-3 my-sm-2 fs-5 border-1">Create
+                    account
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
