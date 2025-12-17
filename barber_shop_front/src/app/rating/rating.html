@@ -1,0 +1,100 @@
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">
+                        <i class="bi bi-star-fill me-2"></i>Noter un Rendez-vous
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <!-- Select Appointment -->
+                    <div class="mb-4" *ngIf="appointments.length > 0">
+                        <label for="appointmentSelect" class="form-label">Sélectionner un rendez-vous</label>
+                        <select class="form-select" id="appointmentSelect" 
+                                [(ngModel)]="selectedAppointmentId" 
+                                (change)="onAppointmentSelected()">
+                            <option value="">-- Choisir un rendez-vous --</option>
+                            <option *ngFor="let appointment of appointments" [value]="appointment.id">
+                                {{ appointment.offer.name }} - {{ formatDate(appointment.appointmentDate) }}
+                            </option>
+                        </select>
+                    </div>
+
+                    <!-- Appointment Info -->
+                    <div class="alert alert-info" *ngIf="selectedAppointment">
+                        <h5>{{ selectedAppointment.offer.name }}</h5>
+                        <p class="mb-1"><strong>Date:</strong> {{ formatDate(selectedAppointment.appointmentDate) }}</p>
+                        <p class="mb-0"><strong>Coiffeur:</strong> {{ selectedAppointment.stylist.firstName }} {{ selectedAppointment.stylist.lastName }}</p>
+                    </div>
+
+                    <!-- No Appointments -->
+                    <div class="alert alert-warning" *ngIf="appointments.length === 0 && !loading">
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        Aucun rendez-vous complété disponible pour notation.
+                    </div>
+
+                    <!-- Rating Form -->
+                    <form *ngIf="selectedAppointment" (ngSubmit)="submitRating()">
+                        <div class="mb-4">
+                            <label class="form-label">Note (1-5 étoiles)</label>
+                            <div class="rating-stars">
+                                <button type="button" 
+                                        class="btn btn-link p-0 me-1" 
+                                        *ngFor="let star of [1,2,3,4,5]; let i = index"
+                                        (click)="setRating(i + 1)"
+                                        [class.text-warning]="rating >= (i + 1)"
+                                        [class.text-muted]="rating < (i + 1)">
+                                    <i class="bi" [class.bi-star-fill]="rating >= (i + 1)" [class.bi-star]="rating < (i + 1)" style="font-size: 2rem;"></i>
+                                </button>
+                            </div>
+                            <small class="text-muted">Cliquez sur les étoiles pour noter</small>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="comment" class="form-label">Commentaire (optionnel)</label>
+                            <textarea class="form-control" 
+                                      id="comment" 
+                                      rows="4" 
+                                      [(ngModel)]="comment" 
+                                      name="comment"
+                                      placeholder="Partagez votre expérience..."></textarea>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" 
+                                    class="btn btn-primary flex-grow-1" 
+                                    [disabled]="rating === 0 || submitting">
+                                <span *ngIf="!submitting">
+                                    <i class="bi bi-check-circle me-2"></i>Envoyer la note
+                                </span>
+                                <span *ngIf="submitting">
+                                    <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                                    Envoi en cours...
+                                </span>
+                            </button>
+                            <button type="button" 
+                                    class="btn btn-outline-secondary" 
+                                    (click)="goBack()">
+                                Annuler
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Success Message -->
+                    <div class="alert alert-success mt-3" *ngIf="ratingSubmitted">
+                        <i class="bi bi-check-circle me-2"></i>
+                        Votre note a été enregistrée avec succès !
+                    </div>
+
+                    <!-- Error Message -->
+                    <div class="alert alert-danger mt-3" *ngIf="errorMessage">
+                        <i class="bi bi-exclamation-circle me-2"></i>
+                        {{ errorMessage }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

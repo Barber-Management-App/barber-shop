@@ -15,6 +15,15 @@ export const routes: Routes = [
         path: 'home',
         loadComponent: () => import('./home/home').then((m) => m.Home),
     }, {
+        path: 'appointments',
+        loadComponent: () => import('./appointments/appointments').then((m) => m.Appointments),
+    }, {
+        path: 'rate',
+        loadComponent: () => import('./rating/rating').then((m) => m.Rating),
+    }, {
+        path: 'rate/:id',
+        loadComponent: () => import('./rating/rating').then((m) => m.Rating),
+    }, {
         path: 'not-found',
         loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound)
     }

@@ -1,9 +1,22 @@
 import {HttpErrorResponse, HttpInterceptorFn} from '@angular/common/http';
 import {catchError, throwError} from 'rxjs';
 
+// Helper function to safely access localStorage
+function getLocalStorageItem(key: string): string | null {
+    if (typeof window !== 'undefined' && window.localStorage) {
+        try {
+            return window.localStorage.getItem(key);
+        } catch (e) {
+            console.warn('localStorage access failed:', e);
+            return null;
+        }
+    }
+    return null;
+}
+
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
     //debugger;
-    const authToken = localStorage.getItem('jwtToken');
+    const authToken = getLocalStorageItem('jwtToken');
 
     // Vérifier si la requête est destinée à /api/v1/auth/
     if (req.url.includes('/api/v1/authentication/') || req.url.includes('/api/v1/meta-data/') || req.url.includes('/api/v1/demo/')) {
@@ -11,12 +24,15 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
         return next(req);
     }
 
-    // Clone the request and add the authorization header
-    const authReq = req.clone({
-        setHeaders: {
-            Authorization: `Bearer ${authToken}`
-        }
-    });
+    // Clone the request and add the authorization header only if token exists
+    let authReq = req;
+    if (authToken) {
+        authReq = req.clone({
+            setHeaders: {
+                Authorization: `Bearer ${authToken}`
+            }
+        });
+    }
 
     // Pass the cloned request with the updated header to the next handler
     return next(authReq).pipe(

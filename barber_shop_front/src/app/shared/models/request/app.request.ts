@@ -39,3 +39,17 @@ export interface OfferRequest {
     categoryName: string;
     duration: number;
 }
+
+export interface AppointmentRequest {
+    customerId: string;
+    stylistId: string;
+    offerId: string;
+    appointmentDate: Date;
+    notes?: string;
+}
+
+export interface RatingRequest {
+    appointmentId: string;
+    rating: number; // 1-5
+    comment?: string;
+}

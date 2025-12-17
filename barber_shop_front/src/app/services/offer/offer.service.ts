@@ -27,15 +27,25 @@ export class OfferService {
         );
     }
 
-    private handleError(error: HttpErrorResponse) {
-        if (error.error instanceof Error) {
-            console.error('An error has occured', error.error.message);
+    private handleError(error: HttpErrorResponse | Error) {
+        if (error instanceof HttpErrorResponse) {
+            if (error.status === undefined || error.status === 0) {
+                // Network error or CORS issue
+                console.error('Network error: Unable to reach the API server. Please check:', {
+                    url: base_url + 'get/all',
+                    message: 'The server might be down or there is a CORS issue'
+                });
+            } else {
+                console.error(
+                    `Back error code: ${error.status}`,
+                    `Error body: ${error.error || error.message}`
+                );
+            }
+        } else if (error instanceof Error) {
+            console.error('An error has occured', error.message);
         } else {
-            console.error(
-                `Back error code: ${error.status}`,
-                `Error body: ${error.error}`
-            );
+            console.error('Unknown error:', error);
         }
-        return throwError(() => 'Try again later please');
+        return throwError(() => error);
     }
 }

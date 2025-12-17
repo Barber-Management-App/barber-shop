@@ -1,14 +1,63 @@
-<div class="container d-flex justify-content-center" style="width: 100%; height: 100%;">
-    <div class="d-flex align-items-center" style="height: 90vh;">
-        <div class="text-center">
-            <h1 class="display-1 my-lg-5">
-                <img (mouseenter)="hello()" [priority]="true" alt="l_enterprise_logo" height="250"
-                     ngSrc="/assets/l_enterprise/4-removebg.png" width="250">
-                <i (click)="getAll()" class="bi-plus-lg mx-3"></i>
-                <img alt="shipme_logo" height="250" ngSrc="/assets/logo_site.png" width="250">
-            </h1>
-            <h2 (click)="hello()" class="fw-bold">Prochainement</h2>
-            <p>Un nouveau site web Angular est en cours de construction et sera bientôt publié</p>
+<div class="container-fluid py-5">
+    <!-- Hero Section -->
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <h1 class="display-3 fw-bold mb-3">Bienvenue au Barber Shop</h1>
+            <p class="lead text-muted">Votre destination pour des coupes et soins de qualité</p>
         </div>
     </div>
+
+    <!-- Action Buttons -->
+    <div class="row mb-5">
+        <div class="col-12 d-flex justify-content-center gap-3 flex-wrap">
+            <button class="btn btn-primary btn-lg" (click)="navigateToAppointments()">
+                <i class="bi bi-calendar-check me-2"></i>Gérer mes Rendez-vous
+            </button>
+            <button class="btn btn-warning btn-lg" (click)="openRatingModal()">
+                <i class="bi bi-star-fill me-2"></i>Noter un Rendez-vous
+            </button>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="text-center mb-4">Nos Prestations</h2>
+        </div>
+    </div>
+
+    <!-- Services Grid -->
+    <div class="row" *ngIf="offers.length > 0; else noOffers">
+        <div class="col-md-6 col-lg-4 mb-4" *ngFor="let offer of offers">
+            <div class="card h-100 shadow-sm service-card">
+                <div class="card-img-wrapper" *ngIf="offer.imageUrl">
+                    <img [src]="offer.imageUrl" class="card-img-top" [alt]="offer.name" 
+                         style="height: 200px; object-fit: cover;">
+                </div>
+                <div class="card-img-wrapper bg-light d-flex align-items-center justify-content-center" 
+                     *ngIf="!offer.imageUrl" style="height: 200px;">
+                    <i class="bi bi-scissors display-1 text-muted"></i>
+                </div>
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">{{ offer.name }}</h5>
+                    <p class="card-text text-muted flex-grow-1">{{ offer.description }}</p>
+                    <button class="btn btn-outline-primary mt-auto" (click)="bookAppointment(offer)">
+                        <i class="bi bi-calendar-plus me-2"></i>Réserver
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- No Offers State -->
+    <ng-template #noOffers>
+        <div class="row">
+            <div class="col-12">
+                <div class="alert alert-info text-center">
+                    <i class="bi bi-info-circle me-2"></i>
+                    Aucune prestation disponible pour le moment.
+                </div>
+            </div>
+        </div>
+    </ng-template>
 </div>

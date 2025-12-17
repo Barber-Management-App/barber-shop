@@ -124,3 +124,36 @@ export interface Telephone {
     createdAt: Date | undefined;
     updatedAt: Date | undefined
 }
+
+export interface Appointment {
+    id: string | undefined;
+    customer: User;
+    stylist: User;
+    offer: Offer;
+    appointmentDate: Date;
+    status: AppointmentStatus;
+    notes: string | undefined;
+
+    createdAt: Date | undefined;
+    updatedAt: Date | undefined
+}
+
+export enum AppointmentStatus {
+    PENDING = 'Pending',
+    CONFIRMED = 'Confirmed',
+    COMPLETED = 'Completed',
+    CANCELLED = 'Cancelled'
+}
+
+export interface Rating {
+    id: string | undefined;
+    appointment: Appointment;
+    customer: User;
+    stylist: User;
+    offer: Offer;
+    rating: number; // 1-5
+    comment: string | undefined;
+
+    createdAt: Date | undefined;
+    updatedAt: Date | undefined
+}
